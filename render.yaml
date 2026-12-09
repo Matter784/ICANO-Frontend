@@ -1,0 +1,36 @@
+# Render Blueprint – iCanon frontends (customer app + admin console)
+# Backend services live in the icanon-backend repository.
+services:
+  # ------------------------------------------------- Customer web app
+  - type: web
+    name: icanon-app
+    runtime: static
+    rootDir: app
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_BACKEND_URL
+        value: https://icanon-backend.onrender.com/api
+      - key: VITE_WS_URL
+        value: https://icanon-backend.onrender.com/ws
+
+  # ---------------------------------------------------- Admin console
+  - type: web
+    name: icanon-admin
+    runtime: static
+    rootDir: admin
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://icanon-backend.onrender.com/api
