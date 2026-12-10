@@ -1,0 +1,16 @@
+{
+  "name": "icanon-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root wrapper so hosts that build from the repo root (e.g. Render without a Root Directory) still work.",
+  "scripts": {
+    "build": "npm run build:app",
+    "build:app": "npm ci --prefix app && npm run build --prefix app && node scripts/copy-dist.cjs app",
+    "build:admin": "npm ci --prefix admin && npm run build --prefix admin && node scripts/copy-dist.cjs admin",
+    "dev": "npm run dev --prefix app",
+    "dev:admin": "npm run dev --prefix admin"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
