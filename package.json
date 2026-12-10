@@ -11,6 +11,6 @@
     "dev:admin": "npm run dev --prefix admin"
   },
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   }
 }
