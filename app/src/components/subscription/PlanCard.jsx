@@ -38,7 +38,10 @@ function BillingToggle({ value, options, onChange }) {
 }
 
 export default function PlanCard({ plan, isCurrentPlan, onSelect, loading }) {
-  const pricePlans = Array.isArray(plan?.price_plans) ? plan.price_plans : [];
+  const pricePlans = useMemo(
+    () => (Array.isArray(plan?.price_plans) ? plan.price_plans : []),
+    [plan?.price_plans],
+  );
 
   const availableIntervals = useMemo(
     () => [...new Set(pricePlans.map((p) => p.billing_interval))],

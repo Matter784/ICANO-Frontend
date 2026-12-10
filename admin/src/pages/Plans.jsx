@@ -149,7 +149,7 @@ export default function Plans() {
           </span>{' '}
           price plan{' '}
           <span className="font-semibold text-surface-900">
-            "{pricePlanToDelete?.name}"
+            &ldquo;{pricePlanToDelete?.name}&rdquo;
           </span>
           ? This action cannot be undone.
         </p>

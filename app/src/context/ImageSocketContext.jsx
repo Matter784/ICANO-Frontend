@@ -16,7 +16,7 @@ const ImageSocketContext = createContext(null);
 
 export function ImageSocketProvider({ children }) {
   const [batchImages, setBatchImages] = useState({});
-  const [batchTotals, setBatchTotals] = useState({});
+  const [, setBatchTotals] = useState({});
   const [batchStatuses, setBatchStatuses] = useState({});
   const [connected, setConnected] = useState(false);
   const clientRef = useRef(null);
@@ -107,7 +107,7 @@ export function ImageSocketProvider({ children }) {
 
       return false;
     },
-    [batchImages, batchTotals, batchStatuses],
+    [batchStatuses],
   );
 
   const getBatchStatus = useCallback(

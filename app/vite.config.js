@@ -6,12 +6,12 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      "/api/auth": "http://localhost:8080",
-      "/api/customers": "http://localhost:8080",
-      "/api/subscriptions": "http://localhost:8080",
-      "/api/billing": "http://localhost:8080",
-      "/api/images": "http://localhost:8080",
-      "/api/batches": "http://localhost:8080",
+      "/api/auth": "http://localhost:8081",
+      "/api/customers": "http://localhost:8081",
+      "/api/subscriptions": "http://localhost:8081",
+      "/api/billing": "http://localhost:8081",
+      "/api/images": "http://localhost:8081",
+      "/api/batches": "http://localhost:8081",
     },
   },
   define: {

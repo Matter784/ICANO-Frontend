@@ -19,22 +19,16 @@ const statusIcons = {
 };
 
 export default function BatchCard({ batch }) {
-  const {
-    connected,
-    registerBatch,
-    getStreamedImages,
-    isDone,
-    getBatchStatus,
-  } = useImageSocket();
+  const { registerBatch, getStreamedImages, getBatchStatus } =
+    useImageSocket();
 
   useEffect(() => {
     if (batch?.imageCount) {
-      registerBatch(batch.batchId, batch.imageCount);
+      registerBatch(batch.batch_id, batch.imageCount);
     }
   }, [batch?.imageCount, batch?.batch_id, registerBatch]);
 
   const streamedImages = getStreamedImages(batch.batch_id);
-  const done = isDone(batch.batch_id);
   const socketStatus = getBatchStatus(batch.batch_id);
 
   const effectiveStatus = socketStatus ?? batch?.status;

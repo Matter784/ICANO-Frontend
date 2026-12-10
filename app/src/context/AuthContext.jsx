@@ -29,7 +29,6 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
 
     if (!token) {
       setLoading(false);
@@ -44,7 +43,7 @@ export function AuthProvider({ children }) {
         setIsAuthenticated(true);
         localStorage.setItem("user", JSON.stringify(res.data));
       })
-      .catch((err) => {
+      .catch(() => {
         setIsAuthenticated(!!localStorage.getItem("token"));
       })
       .finally(() => setLoading(false));

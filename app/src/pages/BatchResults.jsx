@@ -60,7 +60,7 @@ export default function BatchResults() {
   // Refetch once when batch completes/fails to get authoritative final data
   useEffect(() => {
     if (done) refetch();
-  }, [done]);
+  }, [done, refetch]);
 
   /**
    * Merge strategy:
